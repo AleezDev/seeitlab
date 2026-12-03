@@ -1,0 +1,56 @@
+---
+import { copy, legalLabels, localePath, type Locale } from "../data/site";
+
+type ContentSection = "legal";
+
+interface Props {
+  locale: Locale;
+  section: ContentSection;
+  active: string;
+  currentLabel: string;
+  currentBlogPath?: string;
+  hideSidebar?: boolean;
+}
+
+const { locale, section, active, hideSidebar = false } = Astro.props;
+const t = copy[locale];
+const legal = legalLabels[locale];
+type NavigationItem = { key: string; label: string; href: string; publishedAt?: string };
+const legalNavigation: NavigationItem[] = [
+  { key: "terms", label: legal.terms, href: localePath(locale, "terms") },
+  { key: "privacy", label: legal.privacy, href: localePath(locale, "privacy") },
+  { key: "support", label: legal.support, href: localePath(locale, "support") },
+];
+const navigation: NavigationItem[] = legalNavigation;
+const directoryLabel = t.relatedInformationLabel;
+---
+
+<section class="content-shell page-width">
+
+  <div class:list={["content-layout", { "content-layout--single": hideSidebar }]}>
+    <div class="content-main">
+      <slot />
+    </div>
+
+    {!hideSidebar && (
+      <aside class:list={["content-sidebar", `content-sidebar--${section}`]}>
+        <p class="content-sidebar__title">{directoryLabel}</p>
+        {navigation.length > 0 ? (
+          <nav aria-label={directoryLabel}>
+            {navigation.map((item) => {
+              const isActive = item.key === active;
+              return (
+              <a href={item.href} aria-current={isActive ? "page" : undefined}>
+                <span>{item.label}</span>
+
+              </a>
+              );
+            })}
+          </nav>
+        ) : (
+          <p class="content-sidebar__empty">{t.emptyBlogDirectoryLabel}</p>
+        )}
+      </aside>
+    )}
+  </div>
+</section>

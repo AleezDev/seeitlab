@@ -1,0 +1,7 @@
+/* Shared layout uses LessPhoto CSS; the brand name uses the system rounded font. */
+.brand-link {
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+}
+a[aria-disabled="true"] { cursor: default; }
+a[aria-disabled="true"]:hover { transform: none; }

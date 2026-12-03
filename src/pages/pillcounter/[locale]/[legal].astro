@@ -1,0 +1,11 @@
+---
+import LegalLayout from "../../../layouts/LegalLayout.astro";
+import { legalPages, legalLabels, legalDescriptions } from "../../../data/site";
+import { renderLegalDocument } from "../../../utils/legal";
+export function getStaticPaths() {
+  return legalPages.map((legal) => ({ params: { locale: "zh-hans", legal }, props: { locale: "zh-hans" as const, legal } }));
+}
+const { locale, legal } = Astro.props;
+const html = await renderLegalDocument(locale, legal);
+---
+<LegalLayout title={legalLabels[locale][legal]} description={legalDescriptions[locale][legal]} locale={locale} path={legal} html={html} />
