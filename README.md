@@ -68,7 +68,7 @@ PUBLIC_SITE_URL=https://aleezdev.github.io PUBLIC_BASE_PATH=/seeitlab npm run bu
 - `src/layouts/`、`src/components/`：直接复用 LessPhoto 的 BaseLayout、LegalLayout、Header、Footer、ContentFrame、SEOHead 和 AppStoreButton；仅适配本站品牌、路由、两种语言及未开放的功能入口。
 - `src/pages/pillcounter/`：静态路由。
 - `src/styles/global.css`：完整复用 LessPhoto 原始样式，保持布局、间距、字体及响应式规则一致。
-- `src/styles/seeitlab.css`：导航品牌名使用系统圆角字体、字重 800，并补充未配置下载链接的样式。
+- `src/styles/seeitlab.css`：导航品牌名使用默认系统字体、字重 800，并补充未配置下载链接的样式。
 - `public/assets/app-icon.svg`：导航图标，来自用户提供的 `LaunchLogoLight.svg`，与 LessPhoto 一样通过 `<img>` 引用并复用原尺寸和样式。导航名称按页面语言显示「药片计数器」或「Pill Counter」。
 - `.github/workflows/deploy.yml`：沿用 LessPhoto 的 GitHub Actions 构建与 Pages 发布流程，自动适配仓库路径。
 
