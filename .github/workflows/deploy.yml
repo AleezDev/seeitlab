@@ -33,7 +33,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
+          PUBLIC_SITE_URL: https://${{ steps.pages.outputs.host }}
           PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
