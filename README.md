@@ -1,6 +1,6 @@
 # SeeIt Lab Website
 
-SeeIt Lab 多产品网站。复用 LessPhoto Website 的 Astro 静态构建、Markdown 文档渲染和协议页布局，首期仅包含 Pill Counter 的隐私政策、用户协议和技术支持。先使用 GitHub Pages，`seeitlab.com` 后续再接入。
+SeeIt Lab 多产品网站。复用 LessPhoto Website 的 Astro 静态构建、Markdown 文档渲染和协议页布局，首期仅包含 Pill Counter 的隐私政策、用户协议和技术支持。由 GitHub Pages 托管，正式域名为 `seeitlab.com`。
 
 ## 开发与构建
 
@@ -16,9 +16,11 @@ npm run build
 
 仓库：`https://github.com/AleezDev/seeitlab`。推送到 `main` 后，`.github/workflows/deploy.yml` 自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 中手动运行。
 
-GitHub Pages 地址前缀：`https://aleezdev.github.io/seeitlab/`。访问下表页面时，在该前缀后拼接 `pillcounter/...`，例如：
+正式地址前缀：`https://seeitlab.com/`。访问下表页面时，在该前缀后拼接 `pillcounter/...`，例如：
 
-`https://aleezdev.github.io/seeitlab/pillcounter/zh-hans/terms/`
+`https://seeitlab.com/pillcounter/zh-hans/terms/`
+
+GitHub Pages 默认地址为 `https://aleezdev.github.io/seeitlab/`，绑定自定义域名后请使用上述正式地址。
 
 Fork 后：
 
@@ -34,9 +36,19 @@ Fork 后：
 PUBLIC_SITE_URL=https://aleezdev.github.io PUBLIC_BASE_PATH=/seeitlab npm run build
 ```
 
-## 后续接入自定义域名
+## 自定义域名
 
-当前没有 `public/CNAME`，不会提前绑定或重定向到 `seeitlab.com`。后续在 GitHub Pages 设置中添加并验证自定义域名、配置 DNS 和 HTTPS，然后重新运行部署。构建会读取新的域名与根路径，不需要修改页面中的链接。其他静态托管可通过 `PUBLIC_SITE_URL` 和 `PUBLIC_BASE_PATH` 指定部署地址。
+2026-12-04 已在本仓库的 GitHub Pages 设置中绑定 `seeitlab.com`，阿里云 DNS 使用以下记录：
+
+| 主机记录 | 类型 | 记录值 |
+| --- | --- | --- |
+| `@` | A | `185.199.108.153` |
+| `@` | A | `185.199.109.153` |
+| `@` | A | `185.199.110.153` |
+| `@` | A | `185.199.111.153` |
+| `www` | CNAME | `aleezdev.github.io` |
+
+使用 GitHub Actions 发布时，域名配置保存在 GitHub Pages 设置，不需要 `public/CNAME`。工作流自动读取域名与根路径，Fork 不会继承该域名绑定。其他静态托管可通过 `PUBLIC_SITE_URL` 和 `PUBLIC_BASE_PATH` 指定部署地址。
 
 ## 页面
 
@@ -68,7 +80,6 @@ PUBLIC_SITE_URL=https://aleezdev.github.io PUBLIC_BASE_PATH=/seeitlab npm run bu
 - 确认公开的开发者主体信息；SeeIt Lab 目前仅作为品牌，不假设为已注册公司。
 - 配置 `support@seeitlab.com` 并验证收发。页面已引用该拟用邮箱，但尚未验证其可用性。
 - 在 `src/data/site.ts` 填写 Pill Counter 的 `APP_STORE_ID`，启用下载按钮；未填写时保留原按钮外观且不可跳转。
-- 后续接入 `seeitlab.com` 时，再配置域名 DNS、HTTPS 并重新部署。
 - 验证六个正式链接可公开访问，再填写 ASC 和应用内协议链接。
 
 隐私草稿参考当前 PillCount 代码中的本地识别、拍照记录、StoreKit、钥匙串及本地时间校验。未沿用 LessPhoto 的 TelemetryDeck、照片清理、永久会员等产品专属说明；后续如新增分析 SDK 或联网能力，应同步更新。
