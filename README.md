@@ -14,11 +14,11 @@ npm run build
 
 ## GitHub Pages 部署与 Fork
 
-仓库：`https://github.com/LessPhoto/seeitlab-website`。推送到 `main` 后，`.github/workflows/deploy.yml` 自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 中手动运行。
+仓库：`https://github.com/LessPhoto/seeitlab`。推送到 `main` 后，`.github/workflows/deploy.yml` 自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 中手动运行。
 
-GitHub Pages 地址前缀：`https://lessphoto.github.io/seeitlab-website/`。访问下表页面时，在该前缀后拼接 `pillcounter/...`，例如：
+GitHub Pages 地址前缀：`https://lessphoto.github.io/seeitlab/`。访问下表页面时，在该前缀后拼接 `pillcounter/...`，例如：
 
-`https://lessphoto.github.io/seeitlab-website/pillcounter/zh-hans/terms/`
+`https://lessphoto.github.io/seeitlab/pillcounter/zh-hans/terms/`
 
 Fork 后：
 
@@ -31,7 +31,7 @@ Fork 后：
 本地默认使用根路径。模拟项目路径构建可使用：
 
 ```bash
-PUBLIC_SITE_URL=https://lessphoto.github.io PUBLIC_BASE_PATH=/seeitlab-website npm run build
+PUBLIC_SITE_URL=https://lessphoto.github.io PUBLIC_BASE_PATH=/seeitlab npm run build
 ```
 
 ## 后续接入自定义域名
