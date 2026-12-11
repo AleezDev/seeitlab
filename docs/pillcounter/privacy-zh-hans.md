@@ -51,4 +51,4 @@
 
 如对本政策有任何疑问，请通过以下方式联系我们：
 
-📧 电子邮箱：support@seeitlab.com
+📧 电子邮箱：[support@seeitlab.com](mailto:support@seeitlab.com?subject=Pill%20Counter%20%E2%80%94%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88)

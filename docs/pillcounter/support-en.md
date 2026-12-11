@@ -2,7 +2,7 @@
 
 For help with Pill Counter, issue reports, or suggestions, contact:
 
-**[support@seeitlab.com](mailto:support@seeitlab.com?subject=Pill%20Counter%20Support)**
+📧 Email: [support@seeitlab.com](mailto:support@seeitlab.com?subject=Pill%20Counter%20%E2%80%94%20Feedback)
 
 ## Report an issue
 

@@ -2,7 +2,7 @@
 
 如需药片计数器 - Pill Counter 使用帮助、反馈问题或提出建议，请联系：
 
-**[support@seeitlab.com](mailto:support@seeitlab.com?subject=Pill%20Counter%20Support)**
+📧 电子邮箱：[support@seeitlab.com](mailto:support@seeitlab.com?subject=Pill%20Counter%20%E2%80%94%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88)
 
 ## 问题反馈
 
