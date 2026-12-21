@@ -8,9 +8,9 @@ For help with Pill Counter, issue reports, or suggestions, contact:
 
 Please include your device model, system version, app version, and the steps that led to the issue. Avoid including patient identities, prescriptions, or other sensitive information in attachments.
 
-## Improve counting results
+## How can I get a more accurate count?
 
-Keep the image clear and the surface clean. Spread pills apart, reduce overlap, and keep other objects out of view. Live mode works handheld or with your device on a stand. Verify the final quantity manually.
+Spread the pills out so they overlap as little as possible. Use a clean surface, keep the image clear, and frame only the pills you want to count. In Live mode, you can scan while holding your device or keep it steady on a stand. Verify the final count by hand.
 
 ## Subscriptions and purchases
 

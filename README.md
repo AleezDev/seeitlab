@@ -22,6 +22,8 @@ npm run build
 
 GitHub Pages 默认地址为 `https://aleezdev.github.io/seeitlab/`，绑定自定义域名后请使用上述正式地址。
 
+2026-12-05 已重新保存 `seeitlab.com` 自定义域名绑定，确认 TLS 证书激活并启用 Enforce HTTPS。英文和简体中文的隐私、用户协议及支持六个页面均通过 HTTPS 校验并返回 200；HTTP 与 `www` 入口跳转到正式 HTTPS 域名。
+
 Fork 后：
 
 1. 在新仓库的 Actions 页面启用工作流。
@@ -80,6 +82,6 @@ PUBLIC_SITE_URL=https://aleezdev.github.io PUBLIC_BASE_PATH=/seeitlab npm run bu
 - 确认公开的开发者主体信息；SeeIt Lab 目前仅作为品牌，不假设为已注册公司。
 - 配置 `support@seeitlab.com` 并验证收发。页面已引用该拟用邮箱，但尚未验证其可用性。
 - 在 `src/data/site.ts` 填写 Pill Counter 的 `APP_STORE_ID`，启用下载按钮；未填写时保留原按钮外观且不可跳转。
-- 验证六个正式链接可公开访问，再填写 ASC 和应用内协议链接。
+- 六个正式链接已于 2026-12-05 验证 HTTPS 访问；后续部署变更后复查。
 
 隐私草稿参考当前 PillCount 代码中的本地识别、拍照记录、StoreKit、钥匙串及本地时间校验。未沿用 LessPhoto 的 TelemetryDeck、照片清理、永久会员等产品专属说明；后续如新增分析 SDK 或联网能力，应同步更新。
