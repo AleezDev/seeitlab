@@ -1,0 +1,8 @@
+---
+import ImageConverter from "../../../components/ImageConverter.astro";
+
+export function getStaticPaths() {
+  return [{ params: { locale: "zh-hans" } }];
+}
+---
+<ImageConverter locale="zh-hans" />

@@ -1,0 +1,29 @@
+---
+interface Props {
+  products: {
+    name: string;
+    href: string;
+    icon: string;
+    description: string;
+  }[];
+}
+
+const { products } = Astro.props;
+---
+
+<ul class="lab-products__grid">
+  {products.map(({ name, href, icon, description }) => (
+    <li>
+      <a class="lab-product" {href}>
+        <img class="app-icon lab-product__icon" src={icon} width="80" height="80" alt="" loading="lazy" />
+        <div class="lab-product__copy">
+          <h3>{name}</h3>
+          <p>{description}</p>
+        </div>
+        <svg class="lab-product__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10h12m-5-5 5 5-5 5" />
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>

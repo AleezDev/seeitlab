@@ -1,0 +1,71 @@
+---
+import { productFaqs } from "../data/faq";
+import type { Locale, Product } from "../data/site";
+
+interface Props {
+  product: Product;
+  locale: Locale;
+  title: string;
+  feature?: string;
+}
+
+const { product, locale, title, feature } = Astro.props;
+const faqs = productFaqs(product, locale, feature);
+const homeLimit = 12;
+const visibleFaqs = feature ? faqs : faqs.slice(0, homeLimit);
+const remainingFaqs = feature ? [] : faqs.slice(homeLimit);
+const english = locale === "en";
+---
+
+<section id="faq" class:list={["faq-section", "page-width", feature && "feature-page-faq"]}>
+  <header class="section-heading">
+    <h2>{title}</h2>
+  </header>
+  <div>
+    <div class="faq-list">
+      {visibleFaqs.map(({ question, answer }, index) => (
+        <details open={Boolean(feature) && index === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+    {remainingFaqs.length > 0 && (
+      <details class="faq-more">
+        <summary>{english ? "Show all" : "显示全部"}</summary>
+        <div class="faq-list">
+          {remainingFaqs.map(({ question, answer }) => (
+            <details>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </details>
+    )}
+  </div>
+</section>
+
+<style>
+  .faq-more > summary {
+    display: inline-block;
+    padding-block: 14px;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-more[open] > summary {
+    display: none;
+  }
+
+  .faq-more > .faq-list {
+    border-top: 0;
+  }
+</style>

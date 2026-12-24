@@ -1,0 +1,64 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import BlogCta from "../components/BlogCta.astro";
+import ContentFrame from "../components/ContentFrame.astro";
+import { productName, type Locale, type Product } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  product: Product;
+  path: string;
+  category?: string;
+  date?: string;
+}
+
+const { title, description, locale, product, path, category, date } = Astro.props;
+---
+
+<BaseLayout title={`${title} · ${productName(product, locale)}`} description={description} locale={locale} area={product} path={path}>
+  <ContentFrame
+    locale={locale}
+    {product}
+    section="blog"
+    active={path}
+    currentLabel={title}
+    currentBlogPath={path}
+  >
+    <article class="content-article">
+      <header class="content-article__header blog-header">
+        <h1>{title}</h1>
+        {description && <p class="blog-dek">{description}</p>}
+        {Astro.slots.has("meta") ? (
+          <slot name="meta" />
+        ) : (category || date) && (
+          <div class="blog-meta">
+            {category && <span>{category}</span>}
+            {date && <time datetime={date}>{date}</time>}
+          </div>
+        )}
+      </header>
+      <div class="blog-content">
+        <slot />
+      </div>
+      <BlogCta {locale} {product} />
+    </article>
+  </ContentFrame>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".blog-table-vs[data-vs-column]").forEach((table) => {
+    const column = Number.parseInt(table.dataset.vsColumn ?? "", 10);
+    if (!Number.isInteger(column) || column < 1) return;
+
+    table.querySelectorAll("tr").forEach((row) => {
+      Array.from(row.children).forEach((cell, index) => {
+        const position = index + 1;
+        cell.classList.toggle("blog-table-vs__left", position < column);
+        cell.classList.toggle("blog-table-vs__column", position === column);
+        cell.classList.toggle("blog-table-vs__right", position > column);
+      });
+    });
+  });
+</script>

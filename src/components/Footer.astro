@@ -1,44 +1,139 @@
 ---
-import {
-  APP_STORE_CAMPAIGNS,
-  BRAND,
-  appStoreCampaignUrl,
-  copy,
-  legalLabels,
-  localePath,
-  type AppStoreCampaign,
-  type Locale,
-} from "../data/site";
+import { BRAND, copy, localePath, type Locale } from "../data/site";
+import { labApps, labTools, labWordmark } from "../data/lab";
 
 interface Props {
   locale: Locale;
-  campaignToken?: AppStoreCampaign;
+  variant?: "light" | "immersive";
 }
 
-const { locale, campaignToken = APP_STORE_CAMPAIGNS.product } = Astro.props;
-const t = copy[locale];
-const legal = legalLabels[locale];
-const appStoreHref = appStoreCampaignUrl(campaignToken);
+const { locale, variant = "light" } = Astro.props;
+const english = locale === "en";
 ---
 
-<footer class="site-footer">
+<footer class:list={["site-footer", { "site-footer--immersive": variant === "immersive" }]}>
   <div class="page-width site-footer__inner">
-    <nav class="footer-groups" aria-label={t.footerNavAria}>
+    <nav class="footer-groups" aria-label={copy[locale].footerNavAria}>
       <div class="footer-group">
-        <p>{t.footerExplore}</p>
+        <p>{english ? "Apps" : "应用"}</p>
         <div class="footer-link-list">
-          <a href={appStoreHref} aria-disabled={!appStoreHref ? "true" : undefined} title={!appStoreHref ? t.downloadPending : undefined} target="_blank" rel="noopener">{t.navGet}</a>
+          {labApps(locale).map(({ name, href }) => <a {href}>{name}</a>)}
         </div>
       </div>
       <div class="footer-group">
-        <p>{t.navAbout}</p>
+        <p>{english ? "Tools" : "工具"}</p>
         <div class="footer-link-list">
-          <a href={localePath(locale, "support")}>{legal.support}</a>
-          <a href={localePath(locale, "privacy")}>{legal.privacy}</a>
-          <a href={localePath(locale, "terms")}>{legal.terms}</a>
+          {labTools(locale).map(({ name, href }) => <a {href}>{name}</a>)}
         </div>
       </div>
     </nav>
-    <p class="copyright">© {new Date().getFullYear()} {BRAND}</p>
+    <div class="lab-footer-brand">
+      <a class="lab-footer-home" href={localePath(locale, "", "lab")}>
+        <img src={labWordmark.onLight} width="259" height="76" alt={english ? "SeeIt Lab Home" : "SeeIt Lab 首页"} />
+      </a>
+      <p class="copyright">© {new Date().getFullYear()} {BRAND}</p>
+    </div>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgb(5 5 5 / 10%);
+    background: #f7f8fa;
+  }
+
+  .site-footer--immersive {
+    --footer-heading: #eef4ff;
+    --footer-text: #b7c5d9;
+    --footer-hover: white;
+    --footer-logo-filter: brightness(0) invert(1);
+    --footer-logo-opacity: 0.58;
+    --footer-logo-hover-opacity: 0.85;
+    border-top-color: rgb(255 255 255 / 14%);
+    background: rgb(3 8 21 / 58%);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    padding-block: 36px;
+  }
+
+  .footer-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: start;
+  }
+
+  .footer-group > p {
+    margin: 0 0 7px;
+    color: var(--footer-heading, #666);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .footer-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .footer-link-list a {
+    color: var(--footer-text, #5b6570);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .footer-link-list a:hover {
+    color: var(--footer-hover, #101318);
+  }
+
+  .lab-footer-brand {
+    display: grid;
+    justify-items: end;
+    gap: 16px;
+    text-align: end;
+  }
+
+  .lab-footer-home {
+    width: fit-content;
+  }
+
+  .lab-footer-home img {
+    width: 76px;
+    max-width: 100%;
+    height: auto;
+    filter: var(--footer-logo-filter, brightness(0));
+    opacity: var(--footer-logo-opacity, 0.23);
+  }
+
+  .lab-footer-home:hover img {
+    opacity: var(--footer-logo-hover-opacity, 0.55);
+  }
+
+  .copyright {
+    margin: 0;
+    color: var(--footer-text, #5b6570);
+    font-size: 14px;
+    font-weight: 450;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr);
+      padding-block: 27px;
+    }
+
+    .footer-group {
+      padding-inline-end: 10px;
+    }
+
+    .copyright {
+      font-size: 12px;
+    }
+  }
+</style>

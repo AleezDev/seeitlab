@@ -33,6 +33,7 @@
   --title-letter-spacing: -0.02em;
   --radius-lg: 36px;
   --radius-md: 24px;
+  --app-icon-radius: 28%;
   --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.09);
 }
 
@@ -145,10 +146,6 @@ summary {
   color: var(--mint);
 }
 
-.site-header--hero.is-over-hero .brand-link img {
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
 .site-header--hero.is-over-hero .header-download,
 .site-header.has-visible-page-cta .header-download {
   max-width: 0;
@@ -187,15 +184,14 @@ summary {
   align-items: center;
   gap: 11px;
   color: var(--ink);
-  font-family: "Hi-GEOM", "SF Pro Display", sans-serif;
+  font-family: inherit;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 
-.brand-link img {
-  border: 1px solid rgba(5, 5, 5, 0.06);
-  border-radius: 12px;
+.app-icon {
+  border-radius: var(--app-icon-radius);
 }
 
 .primary-nav {
@@ -216,7 +212,7 @@ summary {
 .primary-nav a {
   color: var(--ink);
   font-size: 20px;
-  font-weight: 760;
+  font-weight: 500;
   letter-spacing: -0.012em;
 }
 
@@ -291,6 +287,14 @@ summary {
 .app-store-button:hover,
 .secondary-button:hover {
   transform: translateY(-2px);
+}
+
+.header-download:disabled,
+.app-store-button:disabled {
+  border: 0;
+  font-family: inherit;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .header-menu {
@@ -750,7 +754,7 @@ html:lang(zh-Hant) .hero-copy h1 {
   transform: translate(-50%, -50%);
 }
 
-.product-artwork__screen img {
+.product-artwork__screen :is(img, video) {
   width: 100%;
   height: 100%;
   display: block;
@@ -1489,6 +1493,7 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   display: grid;
   grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(50px, 9vw, 120px);
+  scroll-margin-top: 80px;
 }
 
 .faq-list {
@@ -1496,7 +1501,7 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 }
 
 .faq-list details {
-  padding: 24px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1516,20 +1521,23 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 
 .faq-list summary::after {
   position: absolute;
-  top: 2px;
-  right: 5px;
+  top: 0.35em;
+  inset-inline-end: 8px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   color: var(--muted);
-  content: "+";
-  font-size: 24px;
-  font-weight: 400;
+  content: "";
+  transform: rotate(45deg);
 }
 
-.faq-list details[open] summary::after {
-  content: "−";
+.faq-list details[open] > summary::after {
+  transform: translateY(4px) rotate(225deg);
 }
 
 .faq-list p {
-  margin: 15px 44px 0 0;
+  margin: 13px 44px 0 0;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.65;
@@ -1550,7 +1558,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 }
 
 .final-cta__inner > img {
-  border-radius: 24px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
 }
 
@@ -1563,58 +1570,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   margin: 14px 0 0;
   color: rgba(5, 5, 5, 0.68);
   line-height: 1.6;
-}
-
-.site-footer {
-  border-top: 1px solid var(--line);
-}
-
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 32px;
-  align-items: end;
-  padding-block: 28px 24px;
-}
-
-.footer-groups {
-  display: flex;
-  gap: clamp(88px, 8vw, 132px);
-}
-
-.footer-group > p {
-  margin: 0 0 7px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.footer-link-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.footer-link-list a {
-  color: var(--muted-light);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.45;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.footer-link-list a:hover {
-  color: var(--ink);
-}
-
-.copyright {
-  margin: 0;
-  color: var(--muted-light);
-  font-size: 14px;
-  font-weight: 450;
 }
 
 .content-shell {
@@ -2616,7 +2571,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   grid-area: icon;
   width: 72px;
   height: 72px;
-  border-radius: 21px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
 }
 
@@ -2974,7 +2928,7 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   .mobile-navigation__primary a {
     padding: 9px 0;
     font-size: 30px;
-    font-weight: 740;
+    font-weight: 500;
     letter-spacing: -0.035em;
     text-decoration: none;
   }
@@ -3526,22 +3480,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     width: 100%;
   }
 
-  .site-footer__inner {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    padding-block: 26px 22px;
-  }
-
-  .footer-groups {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .copyright {
-    grid-column: auto;
-  }
-
   .content-article__header {
     margin-bottom: 46px;
   }
@@ -3590,7 +3528,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   .blog-cta__icon {
     width: 56px;
     height: 56px;
-    border-radius: 17px;
   }
 
   .blog-cta__copy {
@@ -3722,10 +3659,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   color: #9fc1ff;
 }
 
-.site-header--dark .brand-link img {
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
 .site-header--dark .header-download {
   border-color: #0084f0;
   background: #0084f0;
@@ -3771,18 +3704,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   min-height: calc(100vh - 68px);
   padding: 64px 0 56px;
   background: var(--webp-navy);
-}
-
-.webp-tool-title {
-  margin-bottom: 26px;
-}
-
-.webp-tool-title h1 {
-  margin: 0;
-  color: white;
-  font-size: 34px;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
 }
 
 .webp-tool-workspace {
@@ -4256,9 +4177,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 }
 
 .webp-tool-seo {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
   padding-top: 18px;
   color: rgba(255, 255, 255, 0.58);
   font-size: 12px;
@@ -4299,10 +4217,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     padding: 34px 0 38px;
   }
 
-  .webp-tool-title h1 {
-    font-size: 30px;
-  }
-
   .webp-tool-input {
     min-height: 390px;
     padding: 22px 18px 20px;
@@ -4325,8 +4239,7 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     display: none;
   }
 
-  .webp-task-hint,
-  .webp-tool-seo {
+  .webp-task-hint {
     display: block;
   }
 
@@ -5617,6 +5530,10 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   --webp-button-text: white;
   min-height: calc(100dvh - 68px);
   padding: 28px 0 36px;
+  background: transparent;
+}
+
+body[data-site="tools"] {
   background:
     radial-gradient(58% 32% at 44% 112%, rgba(105, 220, 255, 0.5) 0%, rgba(35, 120, 255, 0.32) 38%, transparent 76%),
     radial-gradient(22% 30% at 88% 54%, rgba(255, 150, 88, 0.16), transparent 74%),
@@ -5625,42 +5542,8 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     linear-gradient(180deg, #030611 0%, #061027 48%, #0b2b65 100%);
 }
 
-.webp-tool-title,
-.webp-tool-workspace {
-  width: min(1152px, calc(100% - 88px));
-  max-width: 1152px;
-}
-
-.webp-tool-title {
-  margin-bottom: 14px;
-}
-
-.webp-tool-title__row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-.webp-tool-title__copy {
-  min-width: 0;
-}
-
-.webp-tool-title h1 {
-  margin: 0;
-  color: white;
-  font-size: 32px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.webp-tool-title__format {
-  color: var(--webp-title-format, #69dcff);
-}
-
-.webp-tool-title p {
-  max-width: none;
-  margin: 10px 0 0;
+.webp-tool-intro {
+  margin-block: 0 14px;
   color: rgba(255, 255, 255, 0.68);
   font-size: 15px;
   line-height: 1.5;
@@ -5713,7 +5596,7 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 
 .webp-tool-seo-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -5805,12 +5688,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
 }
 
 @media (max-width: 720px) {
-  .webp-tool-title__row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-
   .webp-tool-inline-promo {
     display: inline-flex;
     justify-content: flex-start;
@@ -5895,8 +5772,8 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   display: block;
   flex: 0 0 16px;
   background: currentColor;
-  -webkit-mask: url("/assets/webp-converter/upload-link.svg") center / contain no-repeat;
-  mask: url("/assets/webp-converter/upload-link.svg") center / contain no-repeat;
+  -webkit-mask: var(--converter-upload-icon) center / contain no-repeat;
+  mask: var(--converter-upload-icon) center / contain no-repeat;
 }
 
 .webp-text-action:disabled {
@@ -6112,8 +5989,8 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   flex: 0 0 18px;
   display: block;
   background: currentColor;
-  -webkit-mask: url("/assets/webp-converter/download-processing.svg") center / contain no-repeat;
-  mask: url("/assets/webp-converter/download-processing.svg") center / contain no-repeat;
+  -webkit-mask: var(--converter-processing-icon) center / contain no-repeat;
+  mask: var(--converter-processing-icon) center / contain no-repeat;
 }
 
 .webp-tool-task-surface .tool-format-badge--webp,
@@ -6571,8 +6448,8 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
   display: block;
   flex: 0 0 16px;
   background: currentColor;
-  -webkit-mask: url("/assets/webp-converter/reconvert-active.svg") center / contain no-repeat;
-  mask: url("/assets/webp-converter/reconvert-active.svg") center / contain no-repeat;
+  -webkit-mask: var(--converter-reconvert-icon) center / contain no-repeat;
+  mask: var(--converter-reconvert-icon) center / contain no-repeat;
 }
 
 .webp-reconvert-button[hidden] {
@@ -6633,21 +6510,18 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     padding-top: 22px;
   }
 
-  .webp-tool-title,
-  .webp-tool-workspace {
+  .webp-tool-intro,
+  .webp-tool-workspace,
+  .webp-tool-seo,
+  .pico-apps {
     width: calc(100% - 24px);
   }
 
-  .webp-tool-title h1 {
-    font-size: 28px;
-  }
-
-  .webp-tool-title p {
+  .webp-tool-intro {
     font-size: 14px;
   }
 
   .webp-tool-seo {
-    width: calc(100% - 24px);
     margin-top: 20px;
   }
 
@@ -6720,10 +6594,6 @@ html:lang(zh-Hant) .feature-landing-hero__copy h1 {
     radial-gradient(46% 54% at 14% 22%, rgba(102, 74, 224, 0.2), transparent 76%),
     radial-gradient(42% 46% at 88% 84%, rgba(102, 74, 224, 0.16), transparent 74%),
     linear-gradient(180deg, #060512 0%, #0a0820 54%, #15103c 100%);
-}
-
-.heic-tool-page .webp-tool-title__format {
-  color: var(--webp-title-format);
 }
 
 [data-range-slider="scale"] {

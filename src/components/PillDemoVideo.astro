@@ -1,0 +1,62 @@
+---
+import { pillDemoClips, type PillDemoClip } from "../data/pillcounter";
+import { withBase } from "../data/site";
+
+interface Props {
+  clip: PillDemoClip;
+  nextClip?: PillDemoClip;
+  label: string;
+  class?: string;
+}
+
+const { clip, nextClip, label, class: className } = Astro.props;
+const first = pillDemoClips[clip];
+const next = nextClip ? pillDemoClips[nextClip] : undefined;
+---
+
+<video
+  class={className}
+  src={withBase(first.src)}
+  poster={withBase(first.poster)}
+  width="498"
+  height="1080"
+  preload="metadata"
+  controls
+  muted
+  playsinline
+  loop={!next}
+  aria-label={label}
+  data-pill-demo
+  data-next-src={next && withBase(next.src)}
+  data-next-poster={next && withBase(next.poster)}
+></video>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function playDemo(video: HTMLVideoElement) {
+    video.play().catch(() => {
+      video.controls = true;
+    });
+  }
+
+  for (const video of document.querySelectorAll<HTMLVideoElement>("[data-pill-demo]")) {
+    const { nextSrc, nextPoster } = video.dataset;
+    if (nextSrc && nextPoster) {
+      let following = { src: nextSrc, poster: nextPoster };
+      video.addEventListener("ended", () => {
+        const current = { src: video.src, poster: video.poster };
+        video.poster = following.poster;
+        video.src = following.src;
+        following = current;
+        playDemo(video);
+      });
+    }
+
+    if (!reducedMotion) {
+      video.controls = false;
+      video.muted = true;
+      playDemo(video);
+    }
+  }
+</script>

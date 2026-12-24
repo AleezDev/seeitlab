@@ -35,6 +35,8 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://${{ steps.pages.outputs.host }}
           PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLIC_LESSPHOTO_INDEXABLE: ${{ vars.PUBLIC_LESSPHOTO_INDEXABLE }}
+          PUBLIC_PILL_COUNTER_STORE_URL: ${{ vars.PUBLIC_PILL_COUNTER_STORE_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

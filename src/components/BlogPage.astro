@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentFrame from "./ContentFrame.astro";
+import { copy, blogIndexCopy, localePath, productName, type Locale, type Product } from "../data/site";
+import { getBlogArticles } from "../data/blog";
+
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const name = productName(product, locale);
+const t = product === "lessphoto" ? blogIndexCopy[locale] : {
+  seoTitle: `${name} · ${copy[locale].navBlog}`,
+  seoDescription: locale === "en" ? "The Pill Counter blog." : "药片计数器博客。",
+};
+const articles = await getBlogArticles(locale, product);
+---
+
+<BaseLayout title={t.seoTitle} description={t.seoDescription} locale={locale} area={product} path="blog" noindex={articles.length === 0}>
+  <ContentFrame locale={locale} {product} section="blog" active="blog" currentLabel={copy[locale].navBlog} hideSidebar>
+    <article class="content-article blog-index">
+      <h1 class="blog-index__title">{copy[locale].navBlog}</h1>
+      {articles.length === 0 && <p>{locale === "en" ? "No articles yet." : "暂无文章。"}</p>}
+      <div class="blog-topic-list">
+        {articles.map((article, index) => (
+          <a href={localePath(locale, `blog/${article.data.slug}`, product)}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h2>{article.data.title}</h2>
+              {article.data.description && <p>{article.data.description}</p>}
+              <div class="blog-topic-meta">
+                <span>{article.data.category}</span>
+                <time datetime={article.data.publishedAt}>{article.data.publishedAt}</time>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </article>
+  </ContentFrame>
+</BaseLayout>

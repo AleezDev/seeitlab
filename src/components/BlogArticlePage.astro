@@ -1,0 +1,30 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import StorageCostCalculator from "./StorageCostCalculator.astro";
+import { render } from "astro:content";
+import type { BlogArticle } from "../data/blog";
+import type { Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  article: BlogArticle;
+}
+
+const { locale, article } = Astro.props;
+const { Content } = await render(article);
+const path = `blog/${article.data.slug}`;
+---
+
+<BlogLayout
+  product={article.data.product}
+  title={article.data.title}
+  description={article.data.description}
+  locale={locale}
+  path={path}
+  category={article.data.category}
+  date={article.data.publishedAt}
+>
+  {article.data.product === "lessphoto" && article.data.kind === "calculator" && <StorageCostCalculator locale={locale} />}
+  <Content />
+
+</BlogLayout>

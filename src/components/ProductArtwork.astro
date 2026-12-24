@@ -1,0 +1,161 @@
+---
+import type { FeatureVariant } from "../data/featurePages";
+import { pillFeatureScreens, type PillDemoClip } from "../data/pillcounter";
+import { withBase, type Locale } from "../data/site";
+import PillDemoVideo from "./PillDemoVideo.astro";
+
+type ProductArtworkVariant = "combined" | "pill-pharmacy" | "pill-veterinary" | FeatureVariant;
+
+interface Props {
+  variant: ProductArtworkVariant;
+  locale: Locale;
+  demo?: PillDemoClip;
+  eager?: boolean;
+  bare?: boolean;
+  leftHigh?: boolean;
+  clustered?: boolean;
+  heroSingle?: boolean;
+  heroPair?: boolean;
+  singleShot?: 1 | 2;
+}
+
+const {
+  variant,
+  locale,
+  demo,
+  eager = false,
+  bare = false,
+  leftHigh = false,
+  clustered = false,
+  heroSingle = false,
+  heroPair = false,
+  singleShot,
+} = Astro.props;
+
+const artwork = {
+  combined: {
+    images: ["/assets/lessphoto/screenshots/duplicates-overview.webp", "/assets/lessphoto/screenshots/similar-compare.webp"],
+    alt: {
+      en: ["LessPhoto duplicate photo overview", "LessPhoto full-frame similar photo comparison"],
+      "zh-hans": ["LessPhoto 重复照片入口", "LessPhoto 相似照片完整画幅对比"],
+
+    },
+  },
+  duplicates: {
+    images: ["/assets/lessphoto/screenshots/duplicates-overview.webp", "/assets/lessphoto/screenshots/duplicates-merge.webp"],
+    alt: {
+      en: ["Duplicate photos found by LessPhoto", "Merge duplicate photo groups in LessPhoto"],
+      "zh-hans": ["LessPhoto 找到的重复照片", "在 LessPhoto 中合并重复照片组"],
+
+    },
+  },
+  similar: {
+    images: ["/assets/lessphoto/screenshots/similar-compare.webp", "/assets/lessphoto/screenshots/similar-smart-select.webp"],
+    alt: {
+      en: ["Compare similar photos at their full aspect ratio", "Best and featured photos marked by LessPhoto for closer comparison"],
+      "zh-hans": ["按完整画幅重点比较相似照片", "LessPhoto 标记最佳照片与特色视角，方便重点比较"],
+
+    },
+  },
+  swipe: {
+    images: ["/assets/lessphoto/screenshots/swipe-review.webp", "/assets/lessphoto/screenshots/swipe-delete-confirmation.webp"],
+    alt: {
+      en: ["Review an iPhone photo by month", "Review photos selected for deletion"],
+      "zh-hans": ["按月份逐张查看 iPhone 照片", "检查准备删除的照片"],
+
+    },
+  },
+  compression: {
+    images: ["/assets/lessphoto/screenshots/compression-options.webp", "/assets/lessphoto/screenshots/compression-review.webp"],
+    alt: {
+      en: ["Choose iPhone photo compression quality", "Compare original and compressed photos"],
+      "zh-hans": ["选择 iPhone 照片压缩质量", "对比原图与压缩后的照片"],
+
+    },
+  },
+  screenshots: {
+    images: ["/assets/lessphoto/screenshots/screenshots-overview.webp"],
+    alt: {
+      en: ["Review old iPhone screenshots together in LessPhoto"],
+      "zh-hans": ["在 LessPhoto 中按日期集中查看旧截图"],
+
+    },
+  },
+  "pill-live": {
+    images: pillFeatureScreens["live-pill-counting"],
+    alt: {
+      en: ["Live tablet counting with a green frame", "Live capsule counting with detection markers"],
+      "zh-hans": ["绿色取景框中的实时药片计数", "带识别标记的实时胶囊计数"],
+    },
+  },
+  "pill-photo": {
+    images: pillFeatureScreens["photo-pill-counting"],
+    alt: {
+      en: ["Photo counting result for the first tray", "Counting the next tray in an accumulation session"],
+      "zh-hans": ["第一盘药片的拍照计数结果", "在同一次累加计数中拍摄下一盘"],
+    },
+  },
+  "pill-records": {
+    images: pillFeatureScreens["counting-records"],
+    alt: {
+      en: ["Pill Counter records list", "Pill Counter record detail with a marked photo and count"],
+      "zh-hans": ["药片计数器的记录列表", "包含标记照片和数量的计数记录详情"],
+    },
+  },
+  "pill-pharmacy": {
+    images: [pillFeatureScreens["live-pill-counting"][0], pillFeatureScreens["counting-records"][0]],
+    alt: {
+      en: ["Pill Counter counts 26 tablets in a tray in Live mode", "Records list with saved photos and pill counts"],
+      "zh-hans": ["实时模式下的药盘、识别中心点和 26 颗的计数结果", "记录列表中的药片照片和已保存的数量"],
+    },
+  },
+  "pill-veterinary": {
+    images: [pillFeatureScreens["photo-pill-counting"][1], pillFeatureScreens["counting-records"][1]],
+    alt: {
+      en: ["Cumulative counting screen showing 43 + ? = 43 before the next tray is added", "Saved count preview showing 180 tablets and their detection markers"],
+      "zh-hans": ["多盘累加界面在加入下一盘前显示 43 + ? = 43", "记录预览显示 180 颗药片及其识别中心点"],
+    },
+  },
+} as const;
+
+const item = artwork[variant];
+const shots = item.images.map((src, index) => ({ src, alt: item.alt[locale][index] }));
+const firstShot = singleShot ?? (heroSingle ? 1 : undefined);
+const images = firstShot ? shots.slice(firstShot - 1, firstShot) : shots;
+---
+
+<div class:list={[
+  "product-artwork",
+  `product-artwork--${variant}`,
+  leftHigh && "product-artwork--left-high",
+  clustered && "product-artwork--clustered",
+  bare && "product-artwork--bare",
+  heroSingle && "product-artwork--hero-single",
+  heroPair && "product-artwork--hero-pair",
+  singleShot && "product-artwork--single",
+]}>
+  {images.map(({ src, alt }, index) => (
+    <figure class:list={["product-artwork__shot", `product-artwork__shot--${index + 1}`]}>
+      <div class="product-artwork__screen">
+        {demo && index === 0 ? <PillDemoVideo clip={demo} label={alt} /> : src && <img
+          src={withBase(src)}
+          width="603"
+          height="1311"
+          alt={alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />}
+      </div>
+      <img
+        class="product-artwork__device-frame"
+        src={withBase("/assets/shared/iphone-18-pro-silver-frame.webp")}
+        width="1350"
+        height="2760"
+        alt=""
+        aria-hidden="true"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </figure>
+  ))}
+</div>

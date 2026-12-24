@@ -1,10 +1,12 @@
 ---
-import { copy, legalLabels, localePath, type Locale } from "../data/site";
+import { copy, legalLabels, localePath, type Locale, type Product } from "../data/site";
+import { getBlogNavigation } from "../data/blog";
 
-type ContentSection = "legal";
+type ContentSection = "blog" | "legal";
 
 interface Props {
   locale: Locale;
+  product: Product;
   section: ContentSection;
   active: string;
   currentLabel: string;
@@ -12,20 +14,42 @@ interface Props {
   hideSidebar?: boolean;
 }
 
-const { locale, section, active, hideSidebar = false } = Astro.props;
+const { locale, product, section, active, currentLabel, currentBlogPath, hideSidebar = false } = Astro.props;
 const t = copy[locale];
 const legal = legalLabels[locale];
 type NavigationItem = { key: string; label: string; href: string; publishedAt?: string };
 const legalNavigation: NavigationItem[] = [
-  { key: "terms", label: legal.terms, href: localePath(locale, "terms") },
-  { key: "privacy", label: legal.privacy, href: localePath(locale, "privacy") },
-  { key: "support", label: legal.support, href: localePath(locale, "support") },
+  { key: "terms", label: legal.terms, href: localePath(locale, "terms", product) },
+  { key: "privacy", label: legal.privacy, href: localePath(locale, "privacy", product) },
+  { key: "support", label: legal.support, href: localePath(locale, "support", product) },
 ];
-const navigation: NavigationItem[] = legalNavigation;
-const directoryLabel = t.relatedInformationLabel;
+const blogNavigation = section === "blog" ? await getBlogNavigation(locale, product) : [];
+const publishedBlogNavigation = blogNavigation.map((item) => ({
+  key: item.path,
+  label: item.label,
+  href: localePath(locale, item.path, product),
+  publishedAt: item.publishedAt,
+}));
+const currentBlogIsPublished = currentBlogPath
+  ? publishedBlogNavigation.some((item) => item.key === currentBlogPath)
+  : false;
+const navigation: NavigationItem[] = section === "legal"
+  ? legalNavigation
+  : [
+      ...publishedBlogNavigation,
+      ...(currentBlogPath && !currentBlogIsPublished
+        ? [{ key: currentBlogPath, label: currentLabel, href: localePath(locale, currentBlogPath, product) }]
+        : []),
+    ];
+const directoryLabel = section === "blog" ? t.blogDirectoryLabel : t.relatedInformationLabel;
 ---
 
 <section class="content-shell page-width">
+  {section === "blog" && currentBlogPath && (
+    <a class="content-mobile-back" href={localePath(locale, "blog", product)}>
+      <span aria-hidden="true">←</span> {t.navBlog}
+    </a>
+  )}
 
   <div class:list={["content-layout", { "content-layout--single": hideSidebar }]}>
     <div class="content-main">
@@ -42,7 +66,9 @@ const directoryLabel = t.relatedInformationLabel;
               return (
               <a href={item.href} aria-current={isActive ? "page" : undefined}>
                 <span>{item.label}</span>
-
+                {section === "blog" && isActive
+                  ? <small class="content-sidebar__status">{t.blogReadingLabel}</small>
+                  : item.publishedAt && <time datetime={item.publishedAt}>{item.publishedAt}</time>}
               </a>
               );
             })}

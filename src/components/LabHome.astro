@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LabProductGrid from "./LabProductGrid.astro";
+import { labProducts, labWordmark } from "../data/lab";
+import { BRAND, withBase, type Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const english = locale === "en";
+const products = labProducts(locale);
+const headline = english ? "See what’s possible." : "看见更多可能";
+const description = english
+  ? "Simple, reliable tools that make life easier and respect your privacy."
+  : "简单、可靠、尊重隐私的工具，让日常小事更轻松。";
+---
+
+<BaseLayout title={BRAND} {description} {locale} area="lab" heroHeader>
+  <section class="hero-cover lab-hero">
+    <img
+      class="lab-hero__art"
+      src={withBase("assets/shared/seeitlab-horizon.webp")}
+      width="1881"
+      height="836"
+      alt=""
+      fetchpriority="high"
+    />
+    <div class="page-width lab-hero__copy">
+      <img class="lab-hero__logo" src={labWordmark.onDark} width="259" height="76" alt={BRAND} />
+      <div class="lab-hero__message">
+        <h1 class="lab-hero__heading">{headline}</h1>
+        <a class="secondary-button lab-hero__button" href="#products" aria-label={english ? "Explore products" : "查看产品"}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v12m-5-5 5 5 5-5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-products page-width" id="products" aria-labelledby="products-title">
+    <header class="section-heading section-heading--center">
+      <h2 id="products-title">{english ? "Apps and tools" : "应用与工具"}</h2>
+    </header>
+    <LabProductGrid {products} />
+  </section>
+</BaseLayout>

@@ -1,7 +1,377 @@
-/* Shared layout uses LessPhoto CSS; the brand name uses the default system font. */
-.brand-link {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 800;
+body[data-site="pillcounter"] {
+  --accent: #34c759;
+  --mint: var(--accent);
+  --mint-soft: color-mix(in srgb, var(--accent) 14%, white);
+  --accent-highlight: var(--accent);
+  --accent-on-dark: var(--accent);
+  --hero-accent: #46f24a;
+  --hero-deep: #172923;
+  --hero-deeper: #101c18;
 }
-a[aria-disabled="true"] { cursor: default; }
-a[aria-disabled="true"]:hover { transform: none; }
+
+body[data-site="pillcounter"] .final-cta__inner {
+  background: linear-gradient(
+    130deg,
+    var(--mint-soft),
+    color-mix(in srgb, var(--accent) 55%, white) 54%,
+    var(--accent)
+  );
+}
+
+body[data-site="pillcounter"] .hero-cover {
+  background-color: var(--hero-deeper);
+  background-image: var(--pill-cover-image, none);
+  background-size: cover;
+  background-position: 68% center;
+}
+
+body[data-site="pillcounter"] .hero-demo-screen,
+body[data-site="pillcounter"] .product-artwork__screen {
+  background-color: #131917;
+}
+
+body[data-site="pillcounter"] .feature-related__card .product-artwork--pill-live {
+  background: linear-gradient(180deg, #bbddcb, #eef8f2);
+}
+
+body[data-site="pillcounter"] .feature-related__card .product-artwork--pill-photo {
+  background: linear-gradient(180deg, #ecd2b8, #fdf4e9);
+}
+
+body[data-site="pillcounter"] .feature-related__card .product-artwork--pill-records {
+  background: linear-gradient(180deg, #c9d5ea, #eef3fa);
+}
+
+body[data-site="lab"] {
+  --ink: #101318;
+  --mint: #b1cbff;
+  --accent-highlight: #3758ba;
+}
+
+body[data-site="lab"] .site-header--hero.is-over-hero {
+  background: rgb(2 4 15 / 24%);
+  border-bottom-color: transparent;
+}
+
+body:is([data-site="lab"], [data-site="tools"]) .header-actions {
+  display: flex;
+}
+
+body[data-site="tools"] .brand-link {
+  max-width: 100%;
+}
+
+body[data-site="tools"] .brand-link .app-icon {
+  flex: none;
+}
+
+.tool-header-title {
+  margin: 0;
+  font: inherit;
+}
+
+body[data-site="lab"] .brand-link .lab-header-wordmark {
+  width: 82px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.lab-header-wordmark--on-dark,
+.site-header.is-over-hero .lab-header-wordmark--on-light {
+  display: none;
+}
+
+.site-header.is-over-hero .lab-header-wordmark--on-dark {
+  display: block;
+}
+
+body[data-site="lab"] .hero-cover.lab-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(660px, 89svh, 940px);
+  padding-bottom: clamp(174px, calc(110px + 9.5svh), 220px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #080a15;
+  color: #f7f9fc;
+}
+
+/* Keep the sunrise below the copy, including on very wide displays. */
+.lab-hero__art {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 1000px);
+  height: 86%;
+  opacity: 0.78;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(transparent, black 20%);
+}
+
+.lab-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 83% 44% at 47% 54%, rgb(102 89 118 / 17%), transparent),
+    radial-gradient(ellipse 57% 20% at 50% 68%, rgb(135 91 146 / 12%), transparent),
+    radial-gradient(ellipse 68% 17% at 50% 75%, rgb(83 88 127 / 8%), transparent),
+    linear-gradient(180deg, rgb(85 79 102 / 7%), rgb(92 87 115 / 11%) 45%, rgb(36 38 48 / 10%));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.lab-hero__copy {
+  padding-block: 30px;
+  text-align: center;
+}
+
+.lab-hero__heading {
+  margin: 0;
+  color: #edf0f8;
+  font-size: clamp(34px, 4.35vw, 60px);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+:lang(zh) .lab-hero__heading {
+  letter-spacing: -0.02em;
+}
+
+.lab-hero__logo {
+  width: clamp(212px, min(28vw, 47svh), 340px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.lab-hero__message {
+  position: relative;
+  top: 40px;
+}
+
+.lab-hero .lab-hero__button {
+  width: 48px;
+  min-height: 48px;
+  margin-top: 40px;
+  padding: 0;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #0a0e23;
+}
+
+.lab-hero .lab-hero__button:hover {
+  background: #edf2ff;
+  border-color: #edf2ff;
+}
+
+.lab-products {
+  padding-block: clamp(52px, 6vw, 88px);
+  scroll-margin-top: 68px;
+}
+
+.lab-products .section-heading {
+  margin-bottom: clamp(22px, 3vw, 42px);
+}
+
+.lab-products .section-heading h2 {
+  font-size: clamp(31px, 3.4vw, 48px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.lab-products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-products__grid > li + li {
+  border-inline-start: 1px solid #e6ebed;
+}
+
+.lab-product {
+  display: flex;
+  min-height: 228px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: start;
+  gap: 16px;
+  height: 100%;
+  padding: 14px 18px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lab-product__icon {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.lab-product:hover .lab-product__icon {
+  transform: translateY(-4px);
+}
+
+.lab-product h3 {
+  margin: 0 0 6px;
+  font-size: clamp(19px, 2.1vw, 26px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.lab-product p {
+  margin: 0;
+  color: #58616c;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.lab-product__arrow {
+  width: 34px;
+  height: 34px;
+  margin-top: auto;
+  padding: 7px;
+  border: 1px solid #e0e7e9;
+  border-radius: 50%;
+  color: #232d36;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.lab-product:hover .lab-product__arrow {
+  border-color: #c9d8ff;
+  background: #f1f5ff;
+}
+
+body[data-site="tools"] .webp-format-options {
+  flex-wrap: wrap;
+}
+
+.lab-products.pico-apps {
+  max-width: 1152px;
+  padding-block: clamp(28px, 4vw, 52px) 0;
+}
+
+.lab-products.pico-apps .section-heading h2 {
+  color: #f2f6ff;
+  font-size: clamp(25px, 3vw, 36px);
+}
+
+.pico-apps .lab-products__grid {
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.pico-apps .lab-products__grid > li + li {
+  border: 0;
+}
+
+.pico-apps .lab-product {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: white;
+}
+
+@media (min-width: 721px) and (max-height: 780px) {
+  .lab-hero__art {
+    height: 78%;
+  }
+}
+
+@media (max-width: 720px) {
+  body:is([data-site="lab"], [data-site="tools"]) .site-header__inner {
+    gap: 10px;
+  }
+
+  body[data-site="lab"] .brand-link .lab-header-wordmark {
+    width: 72px;
+  }
+
+  body:is([data-site="lab"], [data-site="tools"]) .header-menu > summary {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  body:is([data-site="lab"], [data-site="tools"]) .header-menu summary::after {
+    margin-left: 6px;
+  }
+
+  body[data-site="lab"] .hero-cover.lab-hero {
+    min-height: clamp(530px, 78svh, 710px);
+    padding-bottom: clamp(148px, calc(100px + 8.5svh), 182px);
+  }
+
+  .lab-hero__art {
+    width: max(135%, 550px);
+    height: 65%;
+  }
+
+  .lab-hero__logo {
+    width: clamp(165px, 50vw, 240px);
+  }
+
+  .lab-hero__heading {
+    font-size: clamp(26px, 7.5vw, 40px);
+  }
+
+}
+
+@media (max-width: 620px) {
+  body[data-site="tools"] .brand-link {
+    font-size: clamp(15px, 4.2vw, 19px);
+  }
+}
+
+@media (max-width: 600px) {
+  .lab-products__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-products__grid > li + li {
+    border-inline-start: 0;
+    border-top: 1px solid #e6ebed;
+  }
+
+  .lab-product {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: auto;
+    padding: 16px 0;
+    text-align: start;
+  }
+
+  .lab-product__icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lab-product p {
+    font-size: 13px;
+    text-wrap: initial;
+  }
+
+  .lab-product__arrow {
+    margin-top: 0;
+  }
+
+  .pico-apps .lab-product {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-product__icon,
+  .lab-product__arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AppDownloadBanner from "./AppDownloadBanner.astro";
+import AppStoreButton from "./AppStoreButton.astro";
+import AccentText from "./AccentText.astro";
+import FeatureSection from "./FeatureSection.astro";
+import PillDemoVideo from "./PillDemoVideo.astro";
+import ProductFaq from "./ProductFaq.astro";
+import { featureSlugByKey } from "../data/featurePages";
+import { pillCoverImage, pillFeaturePages, pillFeatureSlugs, pillHome } from "../data/pillcounter";
+import { copy, localePath, withBase, type Locale, type Product } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const isPill = product === "pillcounter";
+const common = copy[locale];
+const t = isPill ? { ...common, ...pillHome[locale] } : common;
+const features = isPill
+  ? pillFeatureSlugs.map((slug) => {
+      const page = pillFeaturePages[locale][slug];
+      return {
+        key: page.variant,
+        title: page.eyebrow,
+        titleAccent: "",
+        description: page.description,
+        href: localePath(locale, `features/${slug}`, product),
+        linkLabel: common.featureLearnMore,
+      };
+    })
+  : common.features.map((feature) => ({
+      ...feature,
+      href: localePath(locale, `features/${featureSlugByKey[feature.key]}`),
+      linkLabel: feature.key === "similar" ? common.featureDuplicateLink : common.featureLearnMore,
+      secondaryHref: feature.key === "similar" ? localePath(locale, "features/similar-photo-cleaner") : undefined,
+      secondaryLinkLabel: feature.key === "similar" ? common.featureSimilarLink : undefined,
+    }));
+const cover = isPill && pillCoverImage;
+const legacyLegalRoutes = Object.fromEntries(["terms", "privacy", "support"].map((page) => [
+  page,
+  { en: localePath("en", page), zh: localePath("zh-hans", page) },
+]));
+---
+
+<BaseLayout
+  title={t.seoTitle}
+  description={t.seoDescription}
+  locale={locale}
+  area={product}
+  applicationSchema
+  heroHeader
+>
+  <section class="hero-cover" style={cover ? { "--pill-cover-image": `url("${withBase(cover)}")` } : undefined}>
+    <div class="hero-section page-width">
+      <div class="hero-copy">
+        <h1><AccentText text={t.heroTitle} accent={t.heroTitleAccent} blockAccent /></h1>
+        <p class="hero-description">{t.heroDescription}</p>
+        <div class="hero-actions">
+          <AppStoreButton {product} label={t.heroPrimary} />
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-demo-frame">
+          <div class="hero-demo-screen">
+            {isPill ? (
+              <PillDemoVideo
+                class="hero-demo-video"
+                clip="live"
+                nextClip="accumulation"
+                label={locale === "en" ? "Live counting and multi-tray totals demo" : "实时计数与多盘累加演示"}
+              />
+            ) : <video
+              class="hero-demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster={withBase("/assets/lessphoto/screenshots/similar-compare.webp")}
+              width="461"
+              height="1000"
+              aria-hidden="true"
+            >
+              <source src={withBase("/assets/lessphoto/home-demo-en.mp4")} type="video/mp4" />
+            </video>}
+          </div>
+          <img
+            class="hero-demo-device-frame"
+            src={withBase("/assets/shared/iphone-18-pro-silver-frame.webp")}
+            width="1350"
+            height="2760"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section page-width" id="features">
+    <div class="feature-list">
+      {features.map((feature, index) => (
+        <FeatureSection
+          feature={feature}
+          index={index}
+          locale={locale}
+          href={feature.href}
+          linkLabel={feature.linkLabel}
+          secondaryHref={"secondaryHref" in feature ? feature.secondaryHref : undefined}
+          secondaryLinkLabel={"secondaryLinkLabel" in feature ? feature.secondaryLinkLabel : undefined}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="privacy-section">
+    <div class="page-width privacy-card">
+      <div class="privacy-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path class="privacy-symbol__shield" d="M24 5 39 11v11c0 10-6.3 17.6-15 21-8.7-3.4-15-11-15-21V11L24 5Z" />
+          <path class="privacy-symbol__check" d="m17 24 5 5 10-11" />
+        </svg>
+      </div>
+      <div>
+        <h2><AccentText text={t.privacyTitle} accent={t.privacyTitleAccent} /></h2>
+        <p>{t.privacyDescription}</p>
+        <a href={localePath(locale, "privacy", product)}>{t.navPrivacy} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <ProductFaq {product} {locale} title={t.faqTitle} />
+
+  <AppDownloadBanner {product} title={t.finalTitle} description={t.finalDescription} buttonLabel={t.heroPrimary} />
+
+  {product === "lessphoto" && locale === "en" && (
+    <script define:vars={{ legacyLegalRoutes, chineseHome: localePath("zh-hans") }}>
+      const query = new URLSearchParams(location.search);
+      const route = location.hash.match(/^#\/(terms|privacy|support)(?:[/?]|$)/)?.[1] ?? query.get("route");
+      const hashQuery = new URLSearchParams(location.hash.split("?")[1]);
+      const requestedLanguage = hashQuery.get("lang") || query.get("lang");
+      const chinese = requestedLanguage === "zh-CN" || requestedLanguage === "zh-HK";
+      if (route && Object.hasOwn(legacyLegalRoutes, route)) {
+        location.replace(legacyLegalRoutes[route][chinese ? "zh" : "en"]);
+      } else if (chinese) {
+        location.replace(chineseHome);
+      }
+    </script>
+  )}
+</BaseLayout>

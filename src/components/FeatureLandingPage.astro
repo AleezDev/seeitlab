@@ -1,0 +1,206 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AppDownloadBanner from "./AppDownloadBanner.astro";
+import AppStoreButton from "./AppStoreButton.astro";
+import AccentText from "./AccentText.astro";
+import ProductArtwork from "./ProductArtwork.astro";
+import ProductFaq from "./ProductFaq.astro";
+import {
+  featureLandingUi,
+  featurePages,
+  featureSlugs,
+  type FeatureLandingContent,
+  type FeatureSlug,
+} from "../data/featurePages";
+import { pillFeatureCovers, pillFeaturePages, pillFeatureSlugs, pillHome, type PillFeatureSlug } from "../data/pillcounter";
+import { copy, localePath, withBase, type Locale, type Product } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  slug: FeatureSlug | PillFeatureSlug;
+  page: FeatureLandingContent;
+  product: Product;
+}
+
+const { locale, slug, page, product } = Astro.props;
+const isPill = product === "pillcounter";
+const ui = isPill
+  ? { download: copy[locale].navGet, relatedTitle: pillHome[locale].relatedTitle }
+  : featureLandingUi[locale];
+const path = `features/${slug}`;
+const candidates = isPill
+  ? pillFeatureSlugs.map((item) => ({ slug: item, page: pillFeaturePages[locale][item] }))
+  : featureSlugs.map((item) => ({ slug: item, page: featurePages[locale][item] }));
+const related = candidates.filter((item) => item.slug !== slug && item.slug !== page.companion?.slug);
+const cover = isPill && pillFeatureCovers[slug as PillFeatureSlug];
+const heroSingle = (isPill && page.variant !== "pill-records") || page.variant === "screenshots";
+const demo = page.variant === "pill-live" ? "live" : page.variant === "pill-photo" ? "accumulation" : undefined;
+---
+
+<BaseLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  locale={locale}
+  path={path}
+  area={product}
+  applicationSchema
+  heroHeader
+>
+  <section class="hero-cover feature-landing-hero" style={cover ? { "--pill-cover-image": `url("${withBase(cover)}")` } : undefined}>
+    <div class="feature-landing-hero__inner page-width">
+      <div class="feature-landing-hero__copy">
+        <h1><AccentText text={page.title} accent={page.titleAccent} blockAccent={page.variant === "pill-live"} /></h1>
+        <p class="feature-landing-hero__description">{page.description}</p>
+        <div class="hero-actions">
+          <AppStoreButton {product} label={ui.download} />
+        </div>
+      </div>
+      <div class="feature-landing-hero__visual">
+        <ProductArtwork
+          variant={page.variant}
+          locale={locale}
+          demo={demo}
+          eager
+          bare
+          heroSingle={heroSingle}
+          heroPair={!heroSingle}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-page-section page-width" id="how-it-works">
+    <header class="section-heading section-heading--center">
+      <h2>{page.stepsTitle}</h2>
+    </header>
+    <ol class="step-grid">
+      {page.steps.map(([number, title, description]) => (
+        <li>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id={page.detailsImage ? "feature-details" : undefined} class="feature-page-section feature-page-section--soft">
+    <div class="page-width">
+      <header class="section-heading section-heading--center">
+        <h2>{page.detailsTitle}</h2>
+      </header>
+      <div class:list={[page.detailsImage && "feature-details-with-image"]}>
+        {page.detailsImage && (
+          <figure class="feature-details-photo">
+            <img
+              src={withBase(page.detailsImage.src)}
+              width={page.detailsImage.width}
+              height={page.detailsImage.height}
+              alt={page.detailsImage.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+        <div class="feature-detail-grid" data-count={page.details.length}>
+          {page.details.map((detail) => (
+            <article>
+              <h3>{detail.title}</h3>
+              <p>{detail.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {page.companion && (
+    <section class="feature-companion page-width">
+      <div class="feature-companion__copy">
+        <h2>{page.companion.title}</h2>
+        <p>{page.companion.description}</p>
+        <a href={localePath(locale, `features/${page.companion.slug}`)}>
+          {page.companion.linkLabel} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ProductArtwork
+        variant={page.companion.slug === "duplicate-photo-cleaner" ? "duplicates" : "similar"}
+        locale={locale}
+        clustered
+      />
+    </section>
+  )}
+
+  <ProductFaq {product} {locale} title={page.faqTitle} feature={slug} />
+
+  <section class="feature-related page-width">
+    <header class="section-heading">
+      <h2>{ui.relatedTitle}</h2>
+    </header>
+    <div class="feature-related__grid">
+      {related.map(({ slug: relatedSlug, page: relatedPage }) => (
+        <a class="feature-related__card" href={localePath(locale, `features/${relatedSlug}`, product)}>
+          <ProductArtwork variant={relatedPage.variant} locale={locale} singleShot={relatedPage.variant === "pill-photo" ? 2 : 1} />
+          <span class="feature-related__footer">
+            <strong>{relatedPage.eyebrow}</strong>
+            <span class="feature-related__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AppDownloadBanner {product} title={page.finalTitle} description={page.finalDescription} buttonLabel={ui.download} />
+</BaseLayout>
+
+<style>
+  #feature-details {
+    scroll-margin-top: 68px;
+  }
+
+  .feature-details-with-image {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(24px, 4vw, 48px);
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  .feature-details-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  .feature-details-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature-details-with-image .feature-detail-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    margin: 0;
+  }
+
+  .feature-details-with-image article {
+    min-height: 0;
+    padding: clamp(22px, 2.5vw, 36px);
+  }
+
+  @media (max-width: 720px) {
+    .feature-details-with-image {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-details-with-image .feature-detail-grid {
+      grid-auto-rows: auto;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import { withBase } from "../data/site";
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="blog-image">
+  <img src={src.startsWith("/assets/") ? withBase(src) : src} alt={alt} loading="lazy" decoding="async" />
+  <figcaption>{caption}</figcaption>
+</figure>

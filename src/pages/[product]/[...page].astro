@@ -1,0 +1,76 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogArticlePage from "../../components/BlogArticlePage.astro";
+import BlogPage from "../../components/BlogPage.astro";
+import FeatureLandingPage from "../../components/FeatureLandingPage.astro";
+import HomePage from "../../components/HomePage.astro";
+import LegalLayout from "../../layouts/LegalLayout.astro";
+import { getBlogArticles, type BlogArticle } from "../../data/blog";
+import { featurePages, featureSlugs, type FeatureLandingContent, type FeatureSlug } from "../../data/featurePages";
+import { pillFeaturePages, pillFeatureSlugs, type PillFeatureSlug } from "../../data/pillcounter";
+import { legalLabels, legalPages, locales, type LegalPage, type Locale, type Product } from "../../data/site";
+import { renderLegalDocument } from "../../utils/legal";
+
+type Page =
+  | { kind: "home" | "blog" }
+  | { kind: "article"; article: BlogArticle }
+  | { kind: "legal"; legal: LegalPage }
+  | { kind: "feature"; slug: FeatureSlug | PillFeatureSlug; content: FeatureLandingContent };
+
+interface Props {
+  product: Product;
+  locale: Locale;
+  page: Page;
+}
+
+export const getStaticPaths = (async () => {
+  const products: Product[] = ["lessphoto", "pillcounter"];
+  const groups = await Promise.all(products.flatMap((product) => locales.map(async (locale) => {
+    const route = (path: string, page: Page) => ({
+      params: { product, page: [locale === "en" ? "" : locale, path].filter(Boolean).join("/") || undefined },
+      props: { product, locale, page },
+    });
+    const features = product === "lessphoto"
+      ? featureSlugs.map((slug) => route(`features/${slug}`, { kind: "feature", slug, content: featurePages[locale][slug] }))
+      : pillFeatureSlugs.map((slug) => route(`features/${slug}`, { kind: "feature", slug, content: pillFeaturePages[locale][slug] }));
+    const articles = await getBlogArticles(locale, product);
+    return [
+      route("", { kind: "home" }),
+      route("blog", { kind: "blog" }),
+      ...features,
+      ...(product === "lessphoto" ? legalPages.map((legal) => route(legal, { kind: "legal", legal })) : []),
+      ...articles.map((article) => route(`blog/${article.data.slug}`, { kind: "article", article })),
+    ];
+  })));
+  return groups.flat();
+}) satisfies GetStaticPaths;
+
+const { locale, product, page } = Astro.props;
+const lessPhotoLegalDescriptions = {
+  en: {
+    terms: "Read the LessPhoto User Agreement.",
+    privacy: "Learn how LessPhoto protects your photo library and handles information.",
+    support: "Get help with LessPhoto, report an issue, or share product feedback.",
+  },
+  "zh-hans": {
+    terms: "阅读 LessPhoto 用户协议。",
+    privacy: "了解 LessPhoto 如何保护你的照片库和处理信息。",
+    support: "获取 LessPhoto 使用帮助、反馈问题或提出建议。",
+  },
+};
+---
+
+{page.kind === "home" && <HomePage {locale} {product} />}
+{page.kind === "blog" && <BlogPage {locale} {product} />}
+{page.kind === "article" && <BlogArticlePage {locale} article={page.article} />}
+{page.kind === "feature" && <FeatureLandingPage {locale} {product} slug={page.slug} page={page.content} />}
+{page.kind === "legal" && (
+  <LegalLayout
+    {locale}
+    {product}
+    path={page.legal}
+    title={legalLabels[locale][page.legal]}
+    description={lessPhotoLegalDescriptions[locale][page.legal]}
+    html={await renderLegalDocument(locale, page.legal, product)}
+  />
+)}

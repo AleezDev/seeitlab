@@ -1,0 +1,32 @@
+---
+import AppStoreButton from "./AppStoreButton.astro";
+import { pillHome } from "../data/pillcounter";
+import { APP_STORE_CAMPAIGNS, copy, productIcon, productName, type Locale, type Product } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const buttonLabel = copy[locale].navGet;
+const description = product === "lessphoto"
+  ? copy[locale].blogCtaDescription
+  : pillHome[locale].finalDescription;
+---
+
+<aside class="blog-cta">
+  <img
+    class="app-icon blog-cta__icon"
+    src={productIcon(product, "square")}
+    width="72"
+    height="72"
+    alt=""
+    aria-hidden="true"
+  />
+  <div class="blog-cta__copy">
+    <h2>{productName(product, locale)}</h2>
+    <p>{description}</p>
+  </div>
+  <AppStoreButton {product} label={buttonLabel} campaignToken={APP_STORE_CAMPAIGNS.blog} />
+</aside>

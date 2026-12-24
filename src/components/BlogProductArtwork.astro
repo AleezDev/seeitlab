@@ -1,0 +1,19 @@
+---
+import ProductArtwork from "./ProductArtwork.astro";
+import type { Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  caption: string;
+  variant?: "combined" | "pill-pharmacy" | "pill-veterinary";
+}
+
+const { locale, caption, variant = "combined" } = Astro.props;
+---
+
+<figure class="blog-product-artwork-block">
+  <div class="blog-product-artwork-shell">
+    <ProductArtwork {variant} {locale} leftHigh clustered />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

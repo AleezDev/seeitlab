@@ -1,21 +1,22 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import ContentFrame from "../components/ContentFrame.astro";
-import { productNames, type LegalPage, type Locale } from "../data/site";
+import { productName, type LegalPage, type Locale, type Product } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
   locale: Locale;
+  product?: Product;
   path: LegalPage;
   html: string;
 }
 
-const { title, description, locale, path, html } = Astro.props;
+const { title, description, locale, product = "pillcounter", path, html } = Astro.props;
 ---
 
-<BaseLayout title={`${title} – ${productNames[locale]} | SeeIt Lab`} description={description} locale={locale} path={path}>
-  <ContentFrame locale={locale} section="legal" active={path} currentLabel={title}>
+<BaseLayout title={`${title} – ${productName(product, locale)}${product === "pillcounter" ? " | SeeIt Lab" : ""}`} description={description} locale={locale} area={product} path={path}>
+  <ContentFrame locale={locale} {product} section="legal" active={path} currentLabel={title}>
     <article class="content-article legal-content" set:html={html} />
   </ContentFrame>
 </BaseLayout>

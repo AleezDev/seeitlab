@@ -1,0 +1,24 @@
+---
+import AppStoreButton from "./AppStoreButton.astro";
+import { productIcon, type Product } from "../data/site";
+
+interface Props {
+  product: Product;
+  title: string;
+  description: string;
+  buttonLabel: string;
+}
+
+const { product, title, description, buttonLabel } = Astro.props;
+---
+
+<section class="final-cta page-width">
+  <div class="final-cta__inner">
+    <img class="app-icon" src={productIcon(product, "square")} width="88" height="88" alt="" />
+    <div>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+    <AppStoreButton {product} label={buttonLabel} variant="light" />
+  </div>
+</section>
