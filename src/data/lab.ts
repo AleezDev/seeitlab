@@ -35,7 +35,7 @@ export function labApps(locale: Locale) {
 export function labTools(locale: Locale) {
   return [
     {
-      name: imageConverterName,
+      name: imageConverterName[locale],
       href: localePath(locale, "image-converter", "tools"),
       icon: imageConverterIcon,
       description: locale === "en"

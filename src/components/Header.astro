@@ -38,7 +38,7 @@ const t = copy[locale];
 const legal = legalLabels[locale];
 const product = area === "lessphoto" || area === "pillcounter" ? area : undefined;
 const tool = area === "tools";
-const name = product ? productName(product, locale) : tool ? imageConverterName : BRAND;
+const name = product ? productName(product, locale) : tool ? imageConverterName[locale] : BRAND;
 const brandLabel = product === "lessphoto" ? t.homeAria : name;
 const BrandName = tool ? "h1" : "span";
 const brandIcon = product ? productIcon(product, "square") : tool ? imageConverterIcon : undefined;

@@ -1,6 +1,9 @@
 import { withBase, type Locale } from "./site";
 
-export const imageConverterName = "Pico Image Converter";
+export const imageConverterName = {
+  en: "Pico Image Converter",
+  "zh-hans": "Pico 图片格式转换",
+} satisfies Record<Locale, string>;
 export const imageConverterIcon = withBase("assets/tools/image-converter/icon-square.svg");
 export const imageConverterFavicon = withBase("assets/tools/image-converter/icon.svg");
 
