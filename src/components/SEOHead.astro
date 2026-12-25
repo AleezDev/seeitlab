@@ -3,6 +3,7 @@ import {
   APP_STORE_URL, BRAND, PILL_COUNTER_STORE_URL, SITE_URL, localeMeta, localePath, locales,
   productIcon, productName, withBase, type Locale, type SiteArea,
 } from "../data/site";
+import { imageConverterIcon } from "../data/tools";
 
 interface Props {
   title: string;
@@ -26,6 +27,9 @@ const {
 
 const canonical = new URL(localePath(locale, path, area), SITE_URL);
 const product = area === "lessphoto" || area === "pillcounter" ? area : undefined;
+const favicon = product
+  ? productIcon(product)
+  : area === "tools" ? imageConverterIcon : withBase("assets/shared/seeit-tab-symbol.svg");
 const siteName = product ? productName(product, locale) : BRAND;
 const imageURL = area === "lessphoto" ? new URL(withBase("/assets/lessphoto/og.png"), SITE_URL) : undefined;
 const storeURL = area === "lessphoto" ? APP_STORE_URL : PILL_COUNTER_STORE_URL;
@@ -50,8 +54,7 @@ const structuredData = applicationSchema && product && storeURL
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 <link rel="canonical" href={canonical} />
 <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
-{product && <link rel="icon" href={productIcon(product)} type="image/svg+xml" />}
-{area === "lab" && <link rel="icon" href={withBase("assets/shared/seeit-tab-symbol.svg")} type="image/svg+xml" />}
+<link rel="icon" href={favicon} type="image/svg+xml" />
 {area === "lessphoto" && <link rel="manifest" href={withBase("lessphoto/site.webmanifest")} />}
 {locales.map((item) => (
   <link
