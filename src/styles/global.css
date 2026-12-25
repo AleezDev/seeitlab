@@ -5542,13 +5542,6 @@ body[data-site="tools"] {
     linear-gradient(180deg, #030611 0%, #061027 48%, #0b2b65 100%);
 }
 
-.webp-tool-intro {
-  margin-block: 0 14px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
 .webp-tool-inline-promo {
   max-width: 340px;
   display: grid;
@@ -6510,15 +6503,10 @@ body[data-site="tools"] {
     padding-top: 22px;
   }
 
-  .webp-tool-intro,
   .webp-tool-workspace,
   .webp-tool-seo,
   .pico-apps {
     width: calc(100% - 24px);
-  }
-
-  .webp-tool-intro {
-    font-size: 14px;
   }
 
   .webp-tool-seo {

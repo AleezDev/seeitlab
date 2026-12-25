@@ -10,7 +10,6 @@ export const imageConverterFavicon = withBase("assets/tools/image-converter/icon
 export const imageConverterCopy: Record<Locale, {
   seoTitle: string;
   seoDescription: string;
-  description: string;
   dropTitle: string;
   dropHint: string;
   manualUpload: string;
@@ -57,7 +56,6 @@ export const imageConverterCopy: Record<Locale, {
   en: {
     seoTitle: "Image Converter & Compressor | HEIC, WebP, JPG & PNG | SeeIt Lab",
     seoDescription: "Convert and compress images in batches. Resize HEIC, WebP, JPG, PNG, AVIF and BMP files locally in your browser.",
-    description: "Convert, resize, and compress images in your browser.",
     dropTitle: "Drop images here",
     dropHint: "HEIC, HEIF, WebP, JPG, PNG, AVIF and BMP",
     manualUpload: "Choose files",
@@ -82,7 +80,7 @@ export const imageConverterCopy: Record<Locale, {
     inputFormats: "Supported formats",
     inputFormatsDescription: "Open HEIC, HEIF, WebP, JPG, PNG, AVIF and BMP. HEIC output depends on browser support.",
     privacyTitle: "Private by design",
-    privacyDescription: "Your images are processed locally in this browser without uploading them.",
+    privacyDescription: "Convert, resize, and compress images locally in your browser without uploading them.",
     messages: {
       filesAdded: "{count} files ready",
       unsupportedFile: "{name} is not supported. GIF and other formats were skipped.",
@@ -104,7 +102,6 @@ export const imageConverterCopy: Record<Locale, {
   "zh-hans": {
     seoTitle: "图片转换与压缩 | HEIC、WebP、JPG、PNG | SeeIt Lab",
     seoDescription: "在浏览器本地批量转换、压缩和缩放 HEIC、WebP、JPG、PNG、AVIF 和 BMP 图片。",
-    description: "在浏览器里批量转换、缩放和压缩图片。",
     dropTitle: "把图片拖到这里",
     dropHint: "支持 HEIC、HEIF、WebP、JPG、PNG、AVIF 和 BMP",
     manualUpload: "手动上传",
@@ -129,7 +126,7 @@ export const imageConverterCopy: Record<Locale, {
     inputFormats: "支持的格式",
     inputFormatsDescription: "支持 HEIC、HEIF、WebP、JPG、PNG、AVIF 和 BMP。能否输出 HEIC 取决于浏览器。",
     privacyTitle: "图片只在本地处理",
-    privacyDescription: "图片在当前浏览器内处理，无需上传。",
+    privacyDescription: "图片的转换、缩放和压缩都在浏览器内完成，无需上传。",
     messages: {
       filesAdded: "已准备 {count} 张图片",
       unsupportedFile: "不支持 {name}，GIF 和其他格式已跳过。",
