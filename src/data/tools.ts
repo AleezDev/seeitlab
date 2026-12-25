@@ -2,6 +2,7 @@ import { withBase, type Locale } from "./site";
 
 export const imageConverterName = "Pico Image Converter";
 export const imageConverterIcon = withBase("assets/tools/image-converter/icon-square.svg");
+export const imageConverterFavicon = withBase("assets/tools/image-converter/icon.svg");
 
 export const imageConverterCopy: Record<Locale, {
   seoTitle: string;

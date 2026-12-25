@@ -3,7 +3,7 @@ import {
   APP_STORE_URL, BRAND, PILL_COUNTER_STORE_URL, SITE_URL, localeMeta, localePath, locales,
   productIcon, productName, withBase, type Locale, type SiteArea,
 } from "../data/site";
-import { imageConverterIcon } from "../data/tools";
+import { imageConverterFavicon } from "../data/tools";
 
 interface Props {
   title: string;
@@ -29,7 +29,7 @@ const canonical = new URL(localePath(locale, path, area), SITE_URL);
 const product = area === "lessphoto" || area === "pillcounter" ? area : undefined;
 const favicon = product
   ? productIcon(product)
-  : area === "tools" ? imageConverterIcon : withBase("assets/shared/seeit-tab-symbol.svg");
+  : area === "tools" ? imageConverterFavicon : withBase("assets/shared/seeit-tab-symbol.svg");
 const siteName = product ? productName(product, locale) : BRAND;
 const imageURL = area === "lessphoto" ? new URL(withBase("/assets/lessphoto/og.png"), SITE_URL) : undefined;
 const storeURL = area === "lessphoto" ? APP_STORE_URL : PILL_COUNTER_STORE_URL;
